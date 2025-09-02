@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            width: 60%;
+            margin: 10% 23%;
+        }
+
+        .box {
+            height: 150px;
+            border: 1px solid black;
+            background-size: 100% 100%;
+        }
+
+        .headingbar {
+            width: 100%;
+            background-color: black;
+        }
+
+        .navbar ul {
+            display: flex;
+            justify-content: space-between;
+            color: aliceblue;
+            padding: 20px;
+        }
+
+        .footerbar {
+            width: 100%;
+            background-color: black;
+            color: white;
+        }
+
+        .contactbar {
+            padding: 10px 50px;
+        }
+
+        .footercopyright {
+            display: flex;
+            justify-content: end;
+        }
+    </style>
+</head>
+
+<div class="headingbar">
+    <nav class="navbar">
+        <ul>
+            <li>Home</li>
+            <li>Game</li>
+            <li>Setting</li>
+        </ul>
+    </nav>
+</div>
+
+
+<body>
+
+    <div class="container">
+        <div class="box" onclick="changeImage(0)"></div>
+        <div class="box" onclick="changeImage(1)"></div>
+        <div class="box" onclick="changeImage(2)"></div>
+        <div class="box" onclick="changeImage(3)"></div>
+        <div class="box" onclick="changeImage(4)"></div>
+        <div class="box" onclick="changeImage(5)"></div>
+        <div class="box" onclick="changeImage(6)"></div>
+        <div class="box" onclick="changeImage(7)"></div>
+        <div class="box" onclick="changeImage(8)"></div>
+    </div>
+
+
+
+    <footer class="footerbar">
+        <div class="contactbar">
+            <ul>
+                <li>About</li>
+                <li>Contact</li>
+                <li>E-Mail</li>
+                <li>Number</li>
+            </ul>
+        </div>
+        <p class="footercopyright">@harishgmail.com</p>
+    </footer>
+    </div>
+
+
+    <script>
+        let x = 'url("https://www.pngall.com/wp-content/uploads/15/X-Mark-PNG-Clipart.png")'
+        let o = 'url("https://pngimg.com/d/letter_o_PNG116.png")'
+        let image = x
+
+        function changeImage(a) {
+            if (document.getElementsByClassName("box")[a].style.backgroundImage === "") {
+                document.getElementsByClassName("box")[a].style.backgroundImage = image;
+                winner(image)
+                if (image=== x) {
+                    image = o
+                }
+                else {
+                    image = x
+                }
+            }
+        }
+         function winner(image) {
+            let box=document.getElementsByClassName("box")
+            if (box[0].style.backgroundImage === image &&box[1].style.backgroundImage === image &&box[2].style.backgroundImage === image  ) {
+            console.log("the image winner is ",image)
+            }
+             if(box[3].style.backgroundImage === image && box[4].style.backgroundImage === image && box[5].style.backgroundImage === image ){
+                 console.log("the image winner is ",image)
+             }
+               if(box[6].style.backgroundImage === image && box[7].style.backgroundImage === image && box[8].style.backgroundImage === image ){
+                 console.log("the image winner is ",image)
+             }
+               if(box[0].style.backgroundImage === image && box[3].style.backgroundImage === image && box[6].style.backgroundImage === image ){
+                 console.log("the image winner is ",image)
+             }
+               if(box[1].style.backgroundImage === image && box[4].style.backgroundImage === image && box[7].style.backgroundImage === image ){
+                 console.log("the image winner is ",image)
+             }
+               if(box[2].style.backgroundImage === image && box[5].style.backgroundImage === image && box[8].style.backgroundImage === image ){
+                 console.log("the image winner is ",image)
+             }
+               if(box[0].style.backgroundImage === image && box[4].style.backgroundImage === image && box[8].style.backgroundImage === image ){
+                 console.log("the image winner is ",image)
+             }
+               if(box[2].style.backgroundImage === image && box[4].style.backgroundImage === image && box[6].style.backgroundImage === image ){
+                 console.log("the image winner is ",image)
+             }
+        }
+      
+
+
+
+
+
+    </script>
+</body>
+
+</html>
